@@ -5,7 +5,7 @@ HW2 video deferred; HW2 endpoints + cartwheel.* spans already implemented (no re
 
 ## Deliverables checklist
 
-- [x] `scenarios/pilot_scenarios.jsonl` (30; validated; awaiting sample review before run)
+- [x] `scenarios/pilot_scenarios.jsonl` (30; validated; Step 4 sample reviewed & approved)
 - [ ] `scenarios/pilot-results.jsonl`
 - [ ] `scenarios/pilot_review.jsonl` (≥10 reviewed, ≥5 confirmed failures)
 - [ ] `scenarios/support_scenarios.jsonl` (175 coverage + 75 challenge)
@@ -75,7 +75,8 @@ Revised after review (exact `user_style` values; split order vs product DQ; reas
 
 - Step 3: Generated `scenarios/pilot_scenarios.jsonl` (20 coverage + 10 challenge; all roles; 6 DQ cases once each).
   - Validator: `uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl` → 30 records OK.
+- Step 4: Reviewed 7-scenario representative sample (`pilot-0003`, `pilot-0016`, `pilot-0022`, `pilot-0023`, `pilot-0025`, `pilot-0028`, `pilot-0029`); revised `pilot-0025` to less obvious wording; re-validated 30 records OK.
 
 ## Next
 
-- Step 4: Student reviews conversation sample (skill gate) — then go to reset DB + run pilot.
+- Step 5: Verify `CARTWHEEL_MODEL`, Langfuse, and local Cartwheel server (`port 8010`), reset DB (`uv run python -m seed.generate`), and run the 30-scenario pilot into `scenarios/pilot-results.jsonl`.

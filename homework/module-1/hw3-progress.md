@@ -8,9 +8,9 @@ HW2 video deferred; HW2 endpoints + cartwheel.* spans already implemented (no re
 - [x] `scenarios/pilot_scenarios.jsonl` (30; validated; Step 4 sample reviewed & approved)
 - [x] `scenarios/pilot-results.jsonl` (30/30 completed on `gpt-4o-mini`; all 30 traces in Langfuse)
 - [x] `scenarios/pilot_review.jsonl` (14 reviewed, 6 confirmed failures)
-- [ ] `scenarios/support_scenarios.jsonl` (175 coverage + 75 challenge)
-- [ ] `scenarios/support_review.jsonl` (15 reviewed)
-- [ ] `scenarios/monitoring_scenarios.jsonl` (50 selected)
+- [x] `scenarios/support_scenarios.jsonl` (175 coverage + 75 challenge; `--final` validated)
+- [x] `scenarios/support_review.jsonl` (15 reviewed: 14 accept, 1 revise on `support-0027`)
+- [x] `scenarios/monitoring_scenarios.jsonl` (50 selected: 35 coverage + 15 challenge, all 3 roles & 8 intents)
 - [ ] `scenarios/final-results.jsonl` (250 completed)
 - [ ] `reports/smoke-output.txt`
 - [ ] `traces/support_traces.json`
@@ -78,7 +78,9 @@ Revised after review (exact `user_style` values; split order vs product DQ; reas
 - Step 4: Reviewed 7-scenario representative sample (`pilot-0003`, `pilot-0016`, `pilot-0022`, `pilot-0023`, `pilot-0025`, `pilot-0028`, `pilot-0029`); revised `pilot-0025` to less obvious wording; re-validated 30 records OK.
 - Step 5: Started Langfuse (`localhost:3000`) + Cartwheel server (`localhost:8010`), ran all 30 pilot scenarios on `gpt-4o-mini` → `scenarios/pilot-results.jsonl` (30/30 completed; 30 unique `pilot-*` scenario IDs confirmed in Langfuse ClickHouse).
 - Step 6: Reviewed pilot traces in Langfuse and recorded `scenarios/pilot_review.jsonl` (14 reviewed, all `scenario_valid: true`, 6 confirmed failures: `pilot-0016`, `pilot-0020`, `pilot-0023`, `pilot-0024`, `pilot-0026`, `pilot-0028`).
+- Step 7 (Part C): Generated `scenarios/support_scenarios.jsonl` (250 scenarios: 175 coverage + 75 challenge, 5 per DQ case, 92 unique write order targets, independent 1-call generation + critic pass + role/order-id audit) and validated with `--final` (`0` overlap with `pilot-*`).
+- Step 8 (Part C review & monitoring): Recorded 15 reviews in `scenarios/support_review.jsonl` (14 `accept`, 1 `revise` fixing `support-0027`'s merchant voice), selected 50 stratified scenarios into `scenarios/monitoring_scenarios.jsonl` (35 coverage + 15 challenge, all 3 roles & 8 intents, 6 DQ cases), and re-validated both files cleanly.
 
 ## Next
 
-- Step 7 (Part C): Generate the 250 final scenarios in `scenarios/support_scenarios.jsonl` (175 coverage + 75 challenge, 5 per DQ case, distinct `support-*` IDs) using one-call-per-conversation + critic pass, review 15 in `scenarios/support_review.jsonl`, select 50 for `scenarios/monitoring_scenarios.jsonl`, and validate with `--final`.
+- Step 9 (Part D): Reset `data/cartwheel.db` (`seed.generate`), ensure Langfuse (`localhost:3000`) and Cartwheel server (`localhost:8010`) are running, and run all 250 scenarios on `gpt-4o-mini` → `scenarios/final-results.jsonl`.

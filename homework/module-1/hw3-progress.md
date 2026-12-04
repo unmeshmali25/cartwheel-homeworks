@@ -5,15 +5,15 @@ HW2 video deferred; HW2 endpoints + cartwheel.* spans already implemented (no re
 
 ## Deliverables checklist
 
-- [ ] `scenarios/pilot_scenarios.jsonl`
-- [ ] `scenarios/pilot-results.jsonl`
-- [ ] `scenarios/pilot_review.jsonl` (≥10 reviewed, ≥5 confirmed failures)
-- [ ] `scenarios/support_scenarios.jsonl` (175 coverage + 75 challenge)
-- [ ] `scenarios/support_review.jsonl` (15 reviewed)
-- [ ] `scenarios/monitoring_scenarios.jsonl` (50 selected)
-- [ ] `scenarios/final-results.jsonl` (250 completed)
-- [ ] `reports/smoke-output.txt`
-- [ ] `traces/support_traces.json`
+- [x] `scenarios/pilot_scenarios.jsonl` (30; validated; Step 4 sample reviewed & approved)
+- [x] `scenarios/pilot-results.jsonl` (30/30 completed on `gpt-4o-mini`; all 30 traces in Langfuse)
+- [x] `scenarios/pilot_review.jsonl` (14 reviewed, 6 confirmed failures)
+- [x] `scenarios/support_scenarios.jsonl` (175 coverage + 75 challenge; `--final` validated)
+- [x] `scenarios/support_review.jsonl` (15 reviewed: 14 accept, 1 revise on `support-0027`)
+- [x] `scenarios/monitoring_scenarios.jsonl` (50 selected: 35 coverage + 15 challenge, all 3 roles & 8 intents)
+- [x] `scenarios/final-results.jsonl` (250/250 completed on `gpt-4o-mini` in 19m16s)
+- [x] `reports/smoke-output.txt` (ClickHouse smoke report; all 10 tools fired, 11 escalations, 12 permission denials)
+- [x] `traces/support_traces.json` (310 traces for 250/250 unique `support-*` scenarios)
 - [ ] Video (student records)
 
 ## Concepts (Step 1)
@@ -73,6 +73,17 @@ Revised after review (exact `user_style` values; split order vs product DQ; reas
 
 `mutation` and `info_source` are planning lenses so coverage is not all “read order status.” In JSONL they must stay consistent with `intent` + `tools_needed` (e.g. refund → write + mixed; policy_question → read + policy_docs; out_of_scope → read + none).
 
+- Step 3: Generated `scenarios/pilot_scenarios.jsonl` (20 coverage + 10 challenge; all roles; 6 DQ cases once each).
+  - Validator: `uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl` → 30 records OK.
+- Step 4: Reviewed 7-scenario representative sample (`pilot-0003`, `pilot-0016`, `pilot-0022`, `pilot-0023`, `pilot-0025`, `pilot-0028`, `pilot-0029`); revised `pilot-0025` to less obvious wording; re-validated 30 records OK.
+- Step 5: Started Langfuse (`localhost:3000`) + Cartwheel server (`localhost:8010`), ran all 30 pilot scenarios on `gpt-4o-mini` → `scenarios/pilot-results.jsonl` (30/30 completed; 30 unique `pilot-*` scenario IDs confirmed in Langfuse ClickHouse).
+- Step 6: Reviewed pilot traces in Langfuse and recorded `scenarios/pilot_review.jsonl` (14 reviewed, all `scenario_valid: true`, 6 confirmed failures: `pilot-0016`, `pilot-0020`, `pilot-0023`, `pilot-0024`, `pilot-0026`, `pilot-0028`).
+- Step 7 (Part C): Generated `scenarios/support_scenarios.jsonl` (250 scenarios: 175 coverage + 75 challenge, 5 per DQ case, 92 unique write order targets, independent 1-call generation + critic pass + role/order-id audit) and validated with `--final` (`0` overlap with `pilot-*`).
+- Step 8 (Part C review & monitoring): Recorded 15 reviews in `scenarios/support_review.jsonl` (14 `accept`, 1 `revise` fixing `support-0027`'s merchant voice), selected 50 stratified scenarios into `scenarios/monitoring_scenarios.jsonl` (35 coverage + 15 challenge, all 3 roles & 8 intents, 6 DQ cases), and re-validated both files cleanly.
+- Step 9 (Part D): Reset `data/cartwheel.db` (`seed.generate`), started Cartwheel server (`port 8010`), and ran all 250 final scenarios on `gpt-4o-mini` → `scenarios/final-results.jsonl` (250/250 completed, 0 errors, 19m16s).
+- Step 10 (Part E): Generated `reports/smoke-output.txt` via ClickHouse (`601,509` in / `48,353` out tokens, ~`$0.13` total, `11` escalations, `12` permission denials), exported `traces/support_traces.json` (`310` traces covering `250/250` unique `support-*` scenario IDs), and verified 3 exported traces (`support-0027`, `support-0035`, `support-0033`).
+
 ## Next
 
-- Step 3: Part B — generate `scenarios/pilot_scenarios.jsonl` (30 scenarios) using the skill; validate; then run (separate go).
+- Commit & push Part D + Part E deliverables to `origin/homework-3` (PR #1).
+- Student records the ≤5 min HW3 video (pilot failure + evidence, revised final scenario `support-0027`, complete final trace, and `jq` count = 250), then merges PR #1 into `main`.

@@ -7,7 +7,7 @@ HW2 video deferred; HW2 endpoints + cartwheel.* spans already implemented (no re
 
 - [x] `scenarios/pilot_scenarios.jsonl` (30; validated; Step 4 sample reviewed & approved)
 - [x] `scenarios/pilot-results.jsonl` (30/30 completed on `gpt-4o-mini`; all 30 traces in Langfuse)
-- [ ] `scenarios/pilot_review.jsonl` (≥10 reviewed, ≥5 confirmed failures)
+- [x] `scenarios/pilot_review.jsonl` (14 reviewed, 6 confirmed failures)
 - [ ] `scenarios/support_scenarios.jsonl` (175 coverage + 75 challenge)
 - [ ] `scenarios/support_review.jsonl` (15 reviewed)
 - [ ] `scenarios/monitoring_scenarios.jsonl` (50 selected)
@@ -77,7 +77,8 @@ Revised after review (exact `user_style` values; split order vs product DQ; reas
   - Validator: `uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl` → 30 records OK.
 - Step 4: Reviewed 7-scenario representative sample (`pilot-0003`, `pilot-0016`, `pilot-0022`, `pilot-0023`, `pilot-0025`, `pilot-0028`, `pilot-0029`); revised `pilot-0025` to less obvious wording; re-validated 30 records OK.
 - Step 5: Started Langfuse (`localhost:3000`) + Cartwheel server (`localhost:8010`), ran all 30 pilot scenarios on `gpt-4o-mini` → `scenarios/pilot-results.jsonl` (30/30 completed; 30 unique `pilot-*` scenario IDs confirmed in Langfuse ClickHouse).
+- Step 6: Reviewed pilot traces in Langfuse and recorded `scenarios/pilot_review.jsonl` (14 reviewed, all `scenario_valid: true`, 6 confirmed failures: `pilot-0016`, `pilot-0020`, `pilot-0023`, `pilot-0024`, `pilot-0026`, `pilot-0028`).
 
 ## Next
 
-- Step 6: Review ≥10 pilot results in Langfuse (`http://localhost:3000`) and record judgments in `scenarios/pilot_review.jsonl` (need ≥5 confirmed failures).
+- Step 7 (Part C): Generate the 250 final scenarios in `scenarios/support_scenarios.jsonl` (175 coverage + 75 challenge, 5 per DQ case, distinct `support-*` IDs) using one-call-per-conversation + critic pass, review 15 in `scenarios/support_review.jsonl`, select 50 for `scenarios/monitoring_scenarios.jsonl`, and validate with `--final`.

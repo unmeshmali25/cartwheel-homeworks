@@ -11,9 +11,9 @@ HW2 video deferred; HW2 endpoints + cartwheel.* spans already implemented (no re
 - [x] `scenarios/support_scenarios.jsonl` (175 coverage + 75 challenge; `--final` validated)
 - [x] `scenarios/support_review.jsonl` (15 reviewed: 14 accept, 1 revise on `support-0027`)
 - [x] `scenarios/monitoring_scenarios.jsonl` (50 selected: 35 coverage + 15 challenge, all 3 roles & 8 intents)
-- [ ] `scenarios/final-results.jsonl` (250 completed)
-- [ ] `reports/smoke-output.txt`
-- [ ] `traces/support_traces.json`
+- [x] `scenarios/final-results.jsonl` (250/250 completed on `gpt-4o-mini` in 19m16s)
+- [x] `reports/smoke-output.txt` (ClickHouse smoke report; all 10 tools fired, 11 escalations, 12 permission denials)
+- [x] `traces/support_traces.json` (310 traces for 250/250 unique `support-*` scenarios)
 - [ ] Video (student records)
 
 ## Concepts (Step 1)
@@ -80,7 +80,10 @@ Revised after review (exact `user_style` values; split order vs product DQ; reas
 - Step 6: Reviewed pilot traces in Langfuse and recorded `scenarios/pilot_review.jsonl` (14 reviewed, all `scenario_valid: true`, 6 confirmed failures: `pilot-0016`, `pilot-0020`, `pilot-0023`, `pilot-0024`, `pilot-0026`, `pilot-0028`).
 - Step 7 (Part C): Generated `scenarios/support_scenarios.jsonl` (250 scenarios: 175 coverage + 75 challenge, 5 per DQ case, 92 unique write order targets, independent 1-call generation + critic pass + role/order-id audit) and validated with `--final` (`0` overlap with `pilot-*`).
 - Step 8 (Part C review & monitoring): Recorded 15 reviews in `scenarios/support_review.jsonl` (14 `accept`, 1 `revise` fixing `support-0027`'s merchant voice), selected 50 stratified scenarios into `scenarios/monitoring_scenarios.jsonl` (35 coverage + 15 challenge, all 3 roles & 8 intents, 6 DQ cases), and re-validated both files cleanly.
+- Step 9 (Part D): Reset `data/cartwheel.db` (`seed.generate`), started Cartwheel server (`port 8010`), and ran all 250 final scenarios on `gpt-4o-mini` → `scenarios/final-results.jsonl` (250/250 completed, 0 errors, 19m16s).
+- Step 10 (Part E): Generated `reports/smoke-output.txt` via ClickHouse (`601,509` in / `48,353` out tokens, ~`$0.13` total, `11` escalations, `12` permission denials), exported `traces/support_traces.json` (`310` traces covering `250/250` unique `support-*` scenario IDs), and verified 3 exported traces (`support-0027`, `support-0035`, `support-0033`).
 
 ## Next
 
-- Step 9 (Part D): Reset `data/cartwheel.db` (`seed.generate`), ensure Langfuse (`localhost:3000`) and Cartwheel server (`localhost:8010`) are running, and run all 250 scenarios on `gpt-4o-mini` → `scenarios/final-results.jsonl`.
+- Commit & push Part D + Part E deliverables to `origin/homework-3` (PR #1).
+- Student records the ≤5 min HW3 video (pilot failure + evidence, revised final scenario `support-0027`, complete final trace, and `jq` count = 250), then merges PR #1 into `main`.

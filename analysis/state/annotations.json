@@ -1,1 +1,12 @@
-{"annotations": []}
+[
+  {
+    "id": "a1796441092819780",
+    "trace_id": "9ba99ea0f511284c3d6f3452887b9cab",
+    "quote": "The refund for order #5691 has been initiated for the amount of $166.50 due to the damaged item. However, since this amount is above the $100 auto-approval threshold, the refund is currently queued for human approval. A support agent will review it shortly.",
+    "idx": 7,
+    "kind": "failure_note",
+    "note": "The agent should not issue a refund before escalating it to a human.",
+    "source": "human",
+    "ts": "2026-12-05T03:24:52.819Z"
+  }
+]

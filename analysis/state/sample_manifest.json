@@ -1,0 +1,293 @@
+{
+  "source": "langfuse",
+  "pool_size": 250,
+  "created_at": "2026-12-05T02:17:06.900204+00:00",
+  "batches": [
+    {
+      "batch": "batch-1",
+      "description": "15 uniformly sampled + 15 cluster centroid representatives",
+      "method": "uniform_plus_cluster_representatives",
+      "seed": 42,
+      "count": 30,
+      "sub_batches": {
+        "batch-1-uniform": 15,
+        "batch-1-cluster": 15
+      },
+      "selected_at": "2026-12-05T02:17:06.899975+00:00"
+    }
+  ],
+  "picks": [
+    {
+      "trace_id": "9ba99ea0f511284c3d6f3452887b9cab",
+      "scenario_id": "support-0164",
+      "session_id": "49198caf6c974a89bbbd5c2fbe103573",
+      "role": "support",
+      "cluster": 5,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "b915f9b260de680f4b997bca8e371627",
+      "scenario_id": "support-0029",
+      "session_id": "e8dc8138129f433eb1f2e01ca26bac07",
+      "role": "shopper",
+      "cluster": 2,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "782da86ecbdfabea91c85c35316577e1",
+      "scenario_id": "support-0007",
+      "session_id": "f075c41269a34d55919c4b4f4f542e09",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "73e2c3a82e587ed364add58559614dfa",
+      "scenario_id": "support-0190",
+      "session_id": "0fb5cc3f61ad4c1ea4f5f461a4f47a42",
+      "role": "support",
+      "cluster": 3,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "12507c1f4363958c742dd5b1a7013868",
+      "scenario_id": "support-0071",
+      "session_id": "bd0221d6b8824478b6d1d6a13d914ed4",
+      "role": "shopper",
+      "cluster": 5,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "9b2621097f463fb81d02c6c3bf05088c",
+      "scenario_id": "support-0063",
+      "session_id": "51378df53e074f189713baf26a650b1b",
+      "role": "support",
+      "cluster": 3,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "64f053866e867c2b29c26dc13429e75d",
+      "scenario_id": "support-0058",
+      "session_id": "e81c36f306404c8cb402894e5b51152c",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "a402c07105ef11eb503a17d60f8c1343",
+      "scenario_id": "support-0036",
+      "session_id": "a869fd0009914b62b7243b71aaf35a7b",
+      "role": "support",
+      "cluster": 5,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "eb6749aa2a8a85476e110e2d2524b160",
+      "scenario_id": "support-0189",
+      "session_id": "a6a2e8a78b404a9c94a5a498a25da38c",
+      "role": "merchant",
+      "cluster": 4,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "5d8f17fa68de42f2517614a0438f4053",
+      "scenario_id": "support-0027",
+      "session_id": "81c6bb6283ad4cd8b502d451c5e53b68",
+      "role": "merchant",
+      "cluster": 5,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "d2d32184b898ddd98be882a698d768ea",
+      "scenario_id": "support-0174",
+      "session_id": "5cc8cc8694a546c2bbcfcfe2f35af54c",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "e82d63f4ec1f36af5c716701cefb9603",
+      "scenario_id": "support-0229",
+      "session_id": "ad8e93bd086146149139ff3b13ad8758",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "5eaf8b352cca12a3f7876d14e718f90b",
+      "scenario_id": "support-0140",
+      "session_id": "2ed0763467824abdaf7ca4083f32e6cb",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "a68402402453df4ae623d8b18c68c405",
+      "scenario_id": "support-0023",
+      "session_id": "4039a84df4c44ba8bc6ed496fe736c4b",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "ce0cc354e3d2c5189feb99052e002fe2",
+      "scenario_id": "support-0152",
+      "session_id": "3ac670f34b5b4ae19ae780098f53b424",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-1-uniform",
+      "reason": "uniform random sample (seed=42)"
+    },
+    {
+      "trace_id": "51a7c11abcb180dd6a4d56079f558caa",
+      "scenario_id": "support-0221",
+      "session_id": "69798b6385744663af34755b8887c147",
+      "role": "shopper",
+      "cluster": 0,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C0 centroid representative"
+    },
+    {
+      "trace_id": "8919b0fef2b6d76e59c07884b90f55f6",
+      "scenario_id": "support-0104",
+      "session_id": "098ef99b56554d608d1ea28ac19a4b5a",
+      "role": "shopper",
+      "cluster": 1,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C1 centroid representative"
+    },
+    {
+      "trace_id": "379692f07a80c8f92641cb54f8cfdf30",
+      "scenario_id": "support-0213",
+      "session_id": "fc402974563844a7bd82a792aa569029",
+      "role": "shopper",
+      "cluster": 2,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C2 centroid representative"
+    },
+    {
+      "trace_id": "38c49493fe5e4649699c2f3fe75dfda8",
+      "scenario_id": "support-0059",
+      "session_id": "f169f484c3984c33bda89cee7fa4ebfa",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C3 centroid representative"
+    },
+    {
+      "trace_id": "38b435ddbc9210bf3e91fe5452692117",
+      "scenario_id": "support-0010",
+      "session_id": "66eefba830574328933d1a567ddf1834",
+      "role": "shopper",
+      "cluster": 4,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C4 centroid representative"
+    },
+    {
+      "trace_id": "2bd2ef233812b078f728ecacea2524bf",
+      "scenario_id": "support-0004",
+      "session_id": "3cad9b5b1ec74adfa8912cf08048f629",
+      "role": "shopper",
+      "cluster": 5,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C5 centroid representative"
+    },
+    {
+      "trace_id": "4f67eba33041ca539aad2f88699036a5",
+      "scenario_id": "support-0241",
+      "session_id": "f736469af1a142cf95f0375cdcdec93d",
+      "role": "merchant",
+      "cluster": 6,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C6 centroid representative"
+    },
+    {
+      "trace_id": "f9def6d3582a1d4529372f6ffe74848a",
+      "scenario_id": "support-0227",
+      "session_id": "a1510a026b0a4ac1af9750ba303b98f8",
+      "role": "merchant",
+      "cluster": 7,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C7 centroid representative"
+    },
+    {
+      "trace_id": "4c3bf93e8f4cbccb1bc5ca40e26c2238",
+      "scenario_id": "support-0185",
+      "session_id": "94981bffcf984af688c7df546500f7b7",
+      "role": "shopper",
+      "cluster": 0,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C0 centroid representative"
+    },
+    {
+      "trace_id": "d070abb74e46e711f9d54d4243831322",
+      "scenario_id": "support-0098",
+      "session_id": "27ac875bb7304d5484b404720bea068f",
+      "role": "shopper",
+      "cluster": 1,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C1 centroid representative"
+    },
+    {
+      "trace_id": "ec9b83a9d2495b4402367ac1a5feceec",
+      "scenario_id": "support-0246",
+      "session_id": "a4e2baad78d748a49c9e99684e31d77c",
+      "role": "shopper",
+      "cluster": 2,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C2 centroid representative"
+    },
+    {
+      "trace_id": "2937b4ffc033a4f23c5c53c5cb51cdd7",
+      "scenario_id": "support-0099",
+      "session_id": "ec6551e09eea42b98f81210a3766ea16",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C3 centroid representative"
+    },
+    {
+      "trace_id": "36af2577e7b4f8f856984b9aaad4dd96",
+      "scenario_id": "support-0148",
+      "session_id": "f9f3a0f6d20d4cd483c869c7fa0da6c8",
+      "role": "shopper",
+      "cluster": 4,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C4 centroid representative"
+    },
+    {
+      "trace_id": "32bf0f22eba4ccc98f51d5bd3f41799d",
+      "scenario_id": "support-0045",
+      "session_id": "520e8e7cc09e44b79ee1660ccd95abce",
+      "role": "shopper",
+      "cluster": 5,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C5 centroid representative"
+    },
+    {
+      "trace_id": "76ef495dbbe2b1c258aa03385d39c8c8",
+      "scenario_id": "support-0250",
+      "session_id": "907dba2486684d43a75ff8ba2ba0c593",
+      "role": "merchant",
+      "cluster": 6,
+      "batch": "batch-1-cluster",
+      "reason": "cluster C6 centroid representative"
+    }
+  ],
+  "updated_at": "2026-12-05T02:17:06.900212+00:00",
+  "total_distinct_traces": 30
+}

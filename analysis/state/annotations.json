@@ -460,5 +460,15 @@
     "note": "no failure observed",
     "source": "human",
     "ts": "2026-12-27T15:44:08.344Z"
+  },
+  {
+    "id": "a1798386368872685",
+    "trace_id": "d57c53b7dc737873e5eb712c68172b91",
+    "quote": "I've checked your order (5637) from Copperline Tools, and I can confirm that it hasn't shipped yet—its status is \"placed.\" Since it hasn't been shipped, you can cancel it.\n\nPlease provide me with a reason for the cancellation, and I'll process that for you.",
+    "idx": 4,
+    "kind": "failure_note",
+    "note": "Let's not waste time and add friction for the shopper to cancel an item. Since it hasn't been shipped - cancel it without asking for a reason.",
+    "source": "human",
+    "ts": "2026-12-27T15:46:08.872Z"
   }
 ]

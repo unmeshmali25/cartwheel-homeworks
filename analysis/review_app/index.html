@@ -89,7 +89,7 @@
 
   /* ---- Toast ---- */
   #toast {
-    position: fixed; right: 18px; bottom: 18px; z-index: 300;
+    position: fixed; right: 16px; bottom: 82px; z-index: 300;
     background: var(--ink); color: #fff; padding: 9px 14px;
     border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none;
     transition: opacity .2s; max-width: 360px; box-shadow: 0 4px 14px rgba(0,0,0,.2);
@@ -273,17 +273,43 @@
   .mnote.human .acts { opacity: .25; transition: opacity .15s; }
   .mnote.human:hover .acts { opacity: 1; }
 
-  /* Popover */
-  #popover {
-    position: absolute; z-index: 200; display: none;
-    background: var(--panel); border: 1px solid var(--line);
-    border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.18); padding: 9px;
+  /* Fixed bottom selection / annotation bar (mobile + desktop safe) */
+  #sel-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 180;
+    background: var(--panel); border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 18px rgba(0,0,0,.09);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; gap: 8px;
   }
-  #popover input {
-    border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px;
-    font: inherit; width: 320px;
+  #sel-bar.hidden { display: none; }
+  .sel-row {
+    max-width: 1040px; width: 100%; margin: 0 auto;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   }
-  #popover .hint { color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .sel-preview {
+    flex: 1; min-width: 160px; font-size: 13px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sel-preview.has-sel { color: var(--ink); font-style: italic; }
+  #btn-annotate-sel {
+    min-height: 38px; padding: 7px 14px; border-radius: 8px;
+    border: 1px solid var(--ink); background: var(--ink); color: #fff;
+    font-size: 13.5px; font-weight: 600; white-space: nowrap;
+  }
+  #btn-annotate-sel:disabled {
+    opacity: .38; cursor: not-allowed;
+  }
+  #sel-compose {
+    max-width: 1040px; width: 100%; margin: 0 auto;
+    display: none; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  #sel-compose.open { display: flex; }
+  #note-input {
+    flex: 1; min-width: 200px; min-height: 40px;
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 10px; font-size: 16px; font-family: inherit;
+  }
+  #sel-compose button { min-height: 40px; padding: 7px 14px; font-size: 13.5px; }
 
   /* ---- Taxonomy View ---- */
   #taxonomy-view { padding: 18px; max-width: 1080px; margin: 0 auto; }
@@ -450,10 +476,15 @@
   .empty { color: var(--muted); font-size: 13px; padding: 10px 0; }
 
   @media (max-width: 960px) {
+    #trace-view { padding: 12px 12px 160px; }
     .trace-body-wrap { flex-direction: column; }
     .margin-col { width: 100%; position: static; }
     .mnote { position: static !important; margin-bottom: 8px; }
+    .mnote.human .acts { opacity: 1; }
     .label-split, .label-work { grid-template-columns: 1fr; }
+  }
+  @media (hover: none) {
+    .mnote.human .acts { opacity: 1; }
   }
 </style>
 </head>
@@ -582,10 +613,18 @@
   </div>
 </div>
 
-<!-- Popover for Highlight Annotation -->
-<div id="popover">
-  <input id="note-input" placeholder="Describe the first failure in your own words... (Enter)" />
-  <div class="hint">Free-form open code · Enter to save, Esc to cancel</div>
+<!-- Fixed Bottom Selection & Annotation Bar -->
+<div id="sel-bar">
+  <div class="sel-row" id="sel-ready-row">
+    <div class="sel-preview" id="sel-preview">Select any text in the trace to annotate the first failure</div>
+    <button class="btn-ghost" id="btn-clear-sel" style="display:none;min-height:38px">Clear</button>
+    <button id="btn-annotate-sel" disabled>Annotate selection</button>
+  </div>
+  <div id="sel-compose">
+    <input id="note-input" placeholder="Describe the first failure in your own words..." />
+    <button class="btn-primary" id="btn-save-sel">Save note</button>
+    <button class="btn-ghost" id="btn-cancel-sel">Cancel</button>
+  </div>
 </div>
 
 <!-- Modal for Adding/Editing a Failure Mode -->
@@ -901,6 +940,11 @@ function renderTraceView() {
   body.innerHTML = html.join('');
   applyHighlights(s.trace_id);
   layoutMargin(s.trace_id);
+  if (stashedSel && stashedSel.trace_id !== s.trace_id) {
+    resetSelectionBar();
+  } else {
+    updateSelectionBar();
+  }
 }
 
 function renderMsg(m, idx) {
@@ -1066,75 +1110,146 @@ function layoutMargin(tid) {
   col.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editAnnotation(b.dataset.edit));
 }
 
-/* ---- Annotation Actions ---- */
-let pendingRange = null;
-let pendingCtx = null;
+/* ---- Annotation Actions (selectionchange + fixed bottom bar) ---- */
+let stashedSel = null;   // {trace_id, range, quote, idx}
+let pendingSpan = null;  // best-effort visual highlight while composing
 
-document.getElementById('trace-body').addEventListener('mouseup', () => {
+function unwrapPendingSpan() {
+  if (pendingSpan && pendingSpan.parentNode) {
+    const parent = pendingSpan.parentNode;
+    while (pendingSpan.firstChild) parent.insertBefore(pendingSpan.firstChild, pendingSpan);
+    parent.removeChild(pendingSpan);
+    parent.normalize();
+  }
+  pendingSpan = null;
+}
+
+function updateSelectionBar() {
+  const bar = document.getElementById('sel-bar');
+  const isTraceActive = document.getElementById('trace-view').classList.contains('active');
+  bar.classList.toggle('hidden', !isTraceActive);
+
+  const prev = document.getElementById('sel-preview');
+  const btn = document.getElementById('btn-annotate-sel');
+  const clearBtn = document.getElementById('btn-clear-sel');
+  const s = curSample();
+  const valid = !!(stashedSel && s && stashedSel.trace_id === s.trace_id && stashedSel.quote);
+
+  if (valid) {
+    prev.textContent = `"${clip(stashedSel.quote, 120)}"`;
+    prev.classList.add('has-sel');
+    btn.disabled = false;
+    clearBtn.style.display = 'inline-block';
+  } else {
+    prev.textContent = 'Select any text in the trace to annotate the first failure';
+    prev.classList.remove('has-sel');
+    btn.disabled = true;
+    clearBtn.style.display = 'none';
+  }
+}
+
+function resetSelectionBar() {
+  unwrapPendingSpan();
+  stashedSel = null;
+  document.getElementById('sel-compose').classList.remove('open');
+  document.getElementById('note-input').value = '';
+  updateSelectionBar();
+}
+
+function findAnnotatable(node) {
+  const el = node && node.nodeType === 3 ? node.parentElement : node;
+  if (!el || typeof el.closest !== 'function') return null;
+  const traceBody = document.getElementById('trace-body');
+  if (!traceBody || !traceBody.contains(el)) return null;
+  return el.closest('.annotatable');
+}
+
+// Listen for selectionchange (fires for both desktop mouse and mobile touch handles).
+// Stash a cloned Range immediately so tapping the bottom bar on iOS never loses the selection.
+document.addEventListener('selectionchange', () => {
+  if (!document.getElementById('trace-view').classList.contains('active')) return;
+  if (document.getElementById('sel-compose').classList.contains('open')) return;
   const sel = window.getSelection();
-  if (!sel || sel.isCollapsed) return;
-  const text = sel.toString().trim();
-  if (!text) return;
-  const anchor = sel.anchorNode && sel.anchorNode.parentElement
-    ? sel.anchorNode.parentElement.closest('.annotatable') : null;
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+
+  const anchor = findAnnotatable(sel.anchorNode) || findAnnotatable(sel.focusNode);
   if (!anchor) return;
   const s = curSample();
   if (!s) return;
 
-  const range = sel.getRangeAt(0);
-  const span = document.createElement('span');
-  span.className = 'hl pending-highlight';
-  try { range.surroundContents(span); } catch (e) { return; }
-  pendingRange = span;
-  pendingCtx = {trace_id: s.trace_id, quote: text, idx: parseInt(anchor.dataset.idx, 10)};
-  sel.removeAllRanges();
+  const cloned = sel.getRangeAt(0).cloneRange();
+  const text = cloned.toString().trim();
+  if (!text) return;
 
-  const rect = span.getBoundingClientRect();
-  const pop = document.getElementById('popover');
-  pop.style.display = 'block';
-  pop.style.left = Math.min(window.innerWidth - 360, Math.max(12, window.scrollX + rect.left)) + 'px';
-  pop.style.top = (window.scrollY + rect.bottom + 6) + 'px';
+  stashedSel = {
+    trace_id: s.trace_id,
+    range: cloned,
+    quote: text,
+    idx: parseInt(anchor.dataset.idx, 10),
+  };
+  updateSelectionBar();
+});
+
+function openSelectionComposer() {
+  const s = curSample();
+  if (!stashedSel || !s || stashedSel.trace_id !== s.trace_id) return;
+  // Re-read text from the stashed cloned range as a safeguard
+  const quote = stashedSel.range ? stashedSel.range.toString().trim() : stashedSel.quote;
+  if (quote) stashedSel.quote = quote;
+
+  unwrapPendingSpan();
+  if (stashedSel.range) {
+    const span = document.createElement('span');
+    span.className = 'hl pending-highlight';
+    try {
+      stashedSel.range.surroundContents(span);
+      pendingSpan = span;
+    } catch (e) {
+      // Cross-element selections on mobile still save cleanly via stashedSel.quote + idx
+    }
+  }
+  const sel = window.getSelection();
+  if (sel) { try { sel.removeAllRanges(); } catch (e) {} }
+
+  document.getElementById('sel-compose').classList.add('open');
   const input = document.getElementById('note-input');
   input.value = '';
   input.focus();
-});
-
-function clearPending() {
-  if (pendingRange && pendingRange.parentNode) {
-    const parent = pendingRange.parentNode;
-    while (pendingRange.firstChild) parent.insertBefore(pendingRange.firstChild, pendingRange);
-    parent.removeChild(pendingRange);
-    parent.normalize();
-  }
-  pendingRange = null; pendingCtx = null;
-  document.getElementById('popover').style.display = 'none';
 }
 
+document.getElementById('btn-annotate-sel').addEventListener('click', openSelectionComposer);
+document.getElementById('btn-clear-sel').addEventListener('click', () => {
+  const sel = window.getSelection();
+  if (sel) { try { sel.removeAllRanges(); } catch (e) {} }
+  resetSelectionBar();
+});
+document.getElementById('btn-save-sel').addEventListener('click', commitSpanAnnotation);
+document.getElementById('btn-cancel-sel').addEventListener('click', () => {
+  resetSelectionBar();
+  renderTraceView();
+});
 document.getElementById('note-input').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') commitSpanAnnotation();
-  else if (e.key === 'Escape') { clearPending(); renderTraceView(); }
-});
-document.addEventListener('mousedown', (e) => {
-  const pop = document.getElementById('popover');
-  if (pop.style.display === 'block' && !pop.contains(e.target)) { clearPending(); renderTraceView(); }
+  else if (e.key === 'Escape') { resetSelectionBar(); renderTraceView(); }
 });
 
 async function commitSpanAnnotation() {
   const note = document.getElementById('note-input').value.trim();
-  if (!note || !pendingCtx) { clearPending(); return; }
+  if (!note || !stashedSel) { resetSelectionBar(); return; }
+  const ctx = stashedSel;
   // Remove any prior no_failure marker when adding a failure note
-  state.annotations = state.annotations.filter(a => !(a.trace_id === pendingCtx.trace_id && a.kind === 'no_failure'));
+  state.annotations = state.annotations.filter(a => !(a.trace_id === ctx.trace_id && a.kind === 'no_failure'));
   state.annotations.push({
     id: 'a' + Date.now() + Math.floor(Math.random() * 1000),
-    trace_id: pendingCtx.trace_id,
-    quote: pendingCtx.quote,
-    idx: pendingCtx.idx,
+    trace_id: ctx.trace_id,
+    quote: ctx.quote,
+    idx: ctx.idx,
     kind: 'failure_note',
     note,
     source: 'human',
     ts: new Date().toISOString(),
   });
-  clearPending();
+  resetSelectionBar();
   await saveAnnotations();
   renderTraceView();
   toast('Open-coding note saved');
@@ -1657,6 +1772,7 @@ function switchView(name) {
   const isTrace = name === 'trace';
   document.getElementById('trace-nav').style.display = isTrace ? 'flex' : 'none';
   document.getElementById('trace-controls').style.display = isTrace ? 'flex' : 'none';
+  updateSelectionBar();
   if (name === 'trace') renderTraceView();
   if (name === 'taxonomy') renderTaxonomyView();
   if (name === 'labeling') renderLabelingView();

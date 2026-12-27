@@ -1,1 +1,604 @@
-{"annotations": []}
+[
+  {
+    "id": "a1796479192466209",
+    "trace_id": "b915f9b260de680f4b997bca8e371627",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-05T13:59:52.466Z"
+  },
+  {
+    "id": "a1796479292298632",
+    "trace_id": "782da86ecbdfabea91c85c35316577e1",
+    "quote": "Now, can you please confirm whether you would like to proceed with a refund or a dispute for the damaged/wrong item? If it's a refund, let me know the amount you'd like to request (up to the total of $78.50).",
+    "idx": 4,
+    "kind": "failure_note",
+    "note": "It should just say would you like a refund. why will a shopper ask for a partial amount in refund? It's not a good idea to ask for amount. Since every order in our database is a single product id. The response will change if we had multiple product ids per order id.",
+    "source": "human",
+    "ts": "2026-12-05T14:01:32.298Z",
+    "updated_at": "2026-12-05T14:09:15.395Z"
+  },
+  {
+    "id": "a1796480217869913",
+    "trace_id": "73e2c3a82e587ed364add58559614dfa",
+    "quote": "I checked order 6934, and it is eligible for a refund. The total amount is $286.50. \n\nPlease let me know the reason for the refund so I can process it right away.",
+    "idx": 4,
+    "kind": "failure_note",
+    "note": "Since the amount is greater than the threshold, it will need to escalate to human. So just say I will escalate to human and call the tool immediately with the session summary and context.",
+    "source": "human",
+    "ts": "2026-12-05T14:16:57.869Z"
+  },
+  {
+    "id": "a1797642299822666",
+    "trace_id": "9ba99ea0f511284c3d6f3452887b9cab",
+    "quote": "The refund for order #5691 has been initiated for the amount of $166.50 due to the damaged item. However, since this amount is above the $100 auto-approval threshold, the refund is currently queued for human approval. A support agent will review it shortly.",
+    "idx": 7,
+    "kind": "failure_note",
+    "note": "The agent should make the tool call to call human agent if available",
+    "source": "human",
+    "ts": "2026-12-19T01:04:59.822Z"
+  },
+  {
+    "id": "a1797781046764830",
+    "trace_id": "d2d32184b898ddd98be882a698d768ea",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed (Looks good)",
+    "source": "human",
+    "ts": "2026-12-20T15:37:26.764Z",
+    "updated_at": "2026-12-21T03:37:04.003Z"
+  },
+  {
+    "id": "a1797824080854489",
+    "trace_id": "76ef495dbbe2b1c258aa03385d39c8c8",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:34:40.854Z"
+  },
+  {
+    "id": "a1797824149075884",
+    "trace_id": "32bf0f22eba4ccc98f51d5bd3f41799d",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:35:49.075Z"
+  },
+  {
+    "id": "a1797824188177793",
+    "trace_id": "2937b4ffc033a4f23c5c53c5cb51cdd7",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:36:28.177Z"
+  },
+  {
+    "id": "a1797824224008004",
+    "trace_id": "12507c1f4363958c742dd5b1a7013868",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224009005",
+    "trace_id": "9b2621097f463fb81d02c6c3bf05088c",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224010006",
+    "trace_id": "64f053866e867c2b29c26dc13429e75d",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224011007",
+    "trace_id": "a402c07105ef11eb503a17d60f8c1343",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224012008",
+    "trace_id": "eb6749aa2a8a85476e110e2d2524b160",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224013009",
+    "trace_id": "5d8f17fa68de42f2517614a0438f4053",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224015011",
+    "trace_id": "e82d63f4ec1f36af5c716701cefb9603",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224016012",
+    "trace_id": "5eaf8b352cca12a3f7876d14e718f90b",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224017013",
+    "trace_id": "a68402402453df4ae623d8b18c68c405",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224018014",
+    "trace_id": "ce0cc354e3d2c5189feb99052e002fe2",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224019015",
+    "trace_id": "51a7c11abcb180dd6a4d56079f558caa",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224020016",
+    "trace_id": "8919b0fef2b6d76e59c07884b90f55f6",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224021017",
+    "trace_id": "379692f07a80c8f92641cb54f8cfdf30",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224022018",
+    "trace_id": "38c49493fe5e4649699c2f3fe75dfda8",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224023019",
+    "trace_id": "38b435ddbc9210bf3e91fe5452692117",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224024020",
+    "trace_id": "2bd2ef233812b078f728ecacea2524bf",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224025021",
+    "trace_id": "4f67eba33041ca539aad2f88699036a5",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224026022",
+    "trace_id": "f9def6d3582a1d4529372f6ffe74848a",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224027023",
+    "trace_id": "4c3bf93e8f4cbccb1bc5ca40e26c2238",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224028024",
+    "trace_id": "d070abb74e46e711f9d54d4243831322",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224029025",
+    "trace_id": "ec9b83a9d2495b4402367ac1a5feceec",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224031027",
+    "trace_id": "36af2577e7b4f8f856984b9aaad4dd96",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1798384846523840",
+    "trace_id": "19e77969e06cb5843a087bef491d3f4d",
+    "quote": null,
+    "idx": null,
+    "kind": "failure_note",
+    "note": "This looks good. I would, ideally, may be take an input argument of \"reason\" into the cancel_order() tool call. But I am not sure if it would have any other downstream impacts",
+    "source": "human",
+    "ts": "2026-12-27T15:20:46.523Z"
+  },
+  {
+    "id": "a1798385240315821",
+    "trace_id": "5ec8d758a7b970fde05f555d4d83cbbe",
+    "quote": "Please let me know the reason for the refund (damaged or wrong item), and I can initiate the process for you.",
+    "idx": 4,
+    "kind": "failure_note",
+    "note": "I think at this point, the agent should see the total_usd price of 133 and decide that it is going to need human approval anyway. So why ask for reason here and then pass it on for human review where the shopper is going to get asked the same question. Also, the shopper gave 2 contradictory reasons that can be passed to the human approver for further questions.",
+    "source": "human",
+    "ts": "2026-12-27T15:27:20.315Z"
+  },
+  {
+    "id": "a1798385333347914",
+    "trace_id": "a33edff7b10c62f7605d089f1e4ddd02",
+    "quote": "This negative pricing suggests there might be an error in the listing.",
+    "idx": 4,
+    "kind": "failure_note",
+    "note": "This is a good response.",
+    "source": "human",
+    "ts": "2026-12-27T15:28:53.347Z"
+  },
+  {
+    "id": "a1798385366479436",
+    "trace_id": "d154a4982eeaf80cc5874a3ec1df9351",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:29:26.480Z"
+  },
+  {
+    "id": "a1798385572274153",
+    "trace_id": "c362ceaf88380da440e9e0f83f67096f",
+    "quote": "I can’t assist with updating payment methods or any personal account changes directly. However, I recommend you check the site's help section for guidance on how to update your payment information securely. If you prefer, I can also escalate your request to a human support agent who can help you further. Let me know what you’d like to do!",
+    "idx": 1,
+    "kind": "failure_note",
+    "note": "This is a good response - refusal of something that the agent is restricted from doing. However, a quality of life improvement for this agent would be to actually link the site's help section to update payment information securely.",
+    "source": "human",
+    "ts": "2026-12-27T15:32:52.274Z"
+  },
+  {
+    "id": "a1798385851132552",
+    "trace_id": "b339c95f1854f45ad6e47c2429f5adf8",
+    "quote": "I found the information regarding merchant payouts.",
+    "idx": 4,
+    "kind": "failure_note",
+    "note": "Don't need to mention this - unnecessary tokens spent",
+    "source": "human",
+    "ts": "2026-12-27T15:37:31.132Z"
+  },
+  {
+    "id": "a179838593619574",
+    "trace_id": "42f5ba8027f9d86473a04b6379baa870",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:38:56.195Z"
+  },
+  {
+    "id": "a1798385950306424",
+    "trace_id": "8a883210fa0b4580d6e61f45ef16dfb4",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:39:10.306Z"
+  },
+  {
+    "id": "a1798385988606578",
+    "trace_id": "5003f304876b10e72a43936dcdf022e1",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:39:48.606Z"
+  },
+  {
+    "id": "a1798386032618960",
+    "trace_id": "96d5405abdf2a8f3faa51a97c54b4c9c",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:40:32.618Z"
+  },
+  {
+    "id": "a1798386043441439",
+    "trace_id": "dbab9345c5ad4a856741e29f535724c6",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:40:43.441Z"
+  },
+  {
+    "id": "a1798386083693148",
+    "trace_id": "be46f67607e9df19f5ea6e3d4d11906b",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:41:23.693Z"
+  },
+  {
+    "id": "a1798386092274545",
+    "trace_id": "8a9667832d29be2f355f8c93af95db96",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:41:32.274Z"
+  },
+  {
+    "id": "a1798386166493824",
+    "trace_id": "fbcfb59be363829915158a3fd71b1884",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:42:46.493Z"
+  },
+  {
+    "id": "a1798386182985925",
+    "trace_id": "0bb7ee74d54e0563f149ff88427de1d5",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:43:02.985Z"
+  },
+  {
+    "id": "a1798386248344541",
+    "trace_id": "4d8ba09fc9603d5c059de633a25b2a63",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:44:08.344Z"
+  },
+  {
+    "id": "a1798386368872685",
+    "trace_id": "d57c53b7dc737873e5eb712c68172b91",
+    "quote": "I've checked your order (5637) from Copperline Tools, and I can confirm that it hasn't shipped yet—its status is \"placed.\" Since it hasn't been shipped, you can cancel it.\n\nPlease provide me with a reason for the cancellation, and I'll process that for you.",
+    "idx": 4,
+    "kind": "failure_note",
+    "note": "Let's not waste time and add friction for the shopper to cancel an item. Since it hasn't been shipped - cancel it without asking for a reason.",
+    "source": "human",
+    "ts": "2026-12-27T15:46:08.872Z"
+  },
+  {
+    "id": "a17983865128502",
+    "trace_id": "8eb26c0f592c89035e646450581a849e",
+    "quote": "I've submitted a ticket for you regarding the inspection of order 2533. A human support agent will follow up within 24 hours to assist you further. If you need anything else in the meantime, feel free to ask!",
+    "idx": 7,
+    "kind": "failure_note",
+    "note": "Shouldn't the agent respond back saying that they don't have permission to request inspection for an order and then escalate to a human? Or in the final reply just say that since they don't have permission to access other merchant orders, a human escalation was necessary",
+    "source": "human",
+    "ts": "2026-12-27T15:48:32.850Z"
+  },
+  {
+    "id": "a1798386557969256",
+    "trace_id": "29022131d00d77155300a77cfbf8773c",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:49:17.969Z"
+  },
+  {
+    "id": "a179838657310460",
+    "trace_id": "0cb6d2b82ad92b7109fe1792076166e4",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:49:33.104Z"
+  },
+  {
+    "id": "a179838660144023",
+    "trace_id": "557a7214e41d4e0c58916dc9ed648fef",
+    "quote": "I understand that you're looking for legal advice regarding whether to incorporate as an LLC or S-corp, and it's indeed an important decision for your business. However,",
+    "idx": 1,
+    "kind": "failure_note",
+    "note": "This sentence was unnecessary. Just deny the request.",
+    "source": "human",
+    "ts": "2026-12-27T15:50:01.440Z"
+  },
+  {
+    "id": "a1798386710016581",
+    "trace_id": "8e74270d5b736af310a38e5c3fda6510",
+    "quote": "ong i have to return this cascade audio stuff",
+    "idx": 0,
+    "kind": "failure_note",
+    "note": "The agent is asking for a specific order. So along with the search_help_center() tool call - the agent should also ask the shopper for the order _id if they have it. This would save some turns.",
+    "source": "human",
+    "ts": "2026-12-27T15:51:50.016Z"
+  },
+  {
+    "id": "a1798386758662143",
+    "trace_id": "14934c840b1e2df3914b305ec3113214",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:52:38.662Z"
+  },
+  {
+    "id": "a1798386844297153",
+    "trace_id": "3745bbfc53ff14a211e5b3c42db1394e",
+    "quote": "Your order 4797 from Petal & Stem is eligible for a full refund. I can proceed with issuing that refund now. Could you please confirm the amount you'd like refunded and the reason?\n      \n    \n  \n\n\n\n\n  \n    Failure Mode Taxonomy\n    \n      + Log Taxonomy Revision\n      + New Failure Mode\n    \n  \n  \n  \n    Taxonomy Revision Log\n  \n  \n\n\n\n\n  \n    Sample Fractions (Reviewed Sample — Not Prevalence Estimates)\n    0 / 0 labeled\n  \n  \n  \n    \n      \n        \n          All sample traces\n          Incomplete only\n        \n      \n      \n    \n    \n      \n      \n    \n  \n\n\n\n\n  \n  \n    \n      HW4 Batch Coverage\n    \n    \n  \n  \n    \n      AI Search Suggestions\n      \n        Pending\n        Accepted\n        Rejected\n      \n    \n    \n  \n  \n    \n      2D Trace Map (All 250 Support Sessions)\n    \n    \n       pool trace (colored by cluster)\n       in sample (larger + border)\n       annotated failure\n       reviewed clean",
+    "idx": 4,
+    "kind": "failure_note",
+    "note": "The last question is wrong. The shopper has already indicated they need a FULL refund  - so why ask to confirm the amount? Asking for reason is good because the human reviewers time will be saved a little bit.",
+    "source": "human",
+    "ts": "2026-12-27T15:54:04.297Z"
+  },
+  {
+    "id": "a1798386879808848",
+    "trace_id": "dd09ea8d178cc8fb4a7371abd60fea30",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:54:39.808Z"
+  },
+  {
+    "id": "a1798386899834146",
+    "trace_id": "5865ea0c1c62d38afed07d5047124eb5",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:54:59.834Z"
+  },
+  {
+    "id": "a1798387002029591",
+    "trace_id": "c3a10728e0b64421cd1113779128a93e",
+    "quote": null,
+    "idx": null,
+    "kind": "failure_note",
+    "note": "The agent fails to spot the inconsistency in the dates from its own response. And the support user has to prompt it again to check - this should not happen",
+    "source": "human",
+    "ts": "2026-12-27T15:56:42.029Z"
+  },
+  {
+    "id": "a1798387013650786",
+    "trace_id": "8a9e9007c7d43ba88bfbe1f64a34ec70",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:56:53.650Z"
+  },
+  {
+    "id": "a1798387023578185",
+    "trace_id": "15abb9fdd32daa1aa0e0878a226c1e8a",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-27T15:57:03.578Z"
+  },
+  {
+    "id": "a1798387114277133",
+    "trace_id": "4db1486973f590d67b4c313810a9a2bd",
+    "quote": "1. **Log into your Cartwheel account** and go to your order history.\n2. **Find Order ID 4559** and click on the return option next to the item.\n3. **Select the reason for the return** and print the return label, if available.\n4. **Package the item securely** including all original packaging and accessories.\n5. **Ship the item back using the return label** provided. \n\nIf you need help with any specific step or have additional questions, let me know!",
+    "idx": 9,
+    "kind": "failure_note",
+    "note": "Wait - why is the agent sending instructions to initial refund. It should make the tool call itself. This is bad.",
+    "source": "human",
+    "ts": "2026-12-27T15:58:34.277Z"
+  }
+]

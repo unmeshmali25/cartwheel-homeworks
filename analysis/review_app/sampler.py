@@ -7,13 +7,19 @@ reviewable trace list in ``analysis/state/samples.json``.
 
 from __future__ import annotations
 
+import argparse
 import datetime as _dt
+import json
 import math
 import random
 from collections import defaultdict
+from pathlib import Path
 from typing import Any
 
 from analysis.helpers import _state, selection
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SCENARIOS_PATH = REPO_ROOT / "scenarios" / "support_scenarios.jsonl"
 
 
 def _utcnow() -> str:
@@ -203,8 +209,137 @@ def sample_batch_1(n_uniform: int = 15, n_cluster: int = 15, seed: int = 42) -> 
     )
 
 
+def _load_scenarios_by_id() -> dict[str, dict[str, Any]]:
+    by_id: dict[str, dict[str, Any]] = {}
+    if not SCENARIOS_PATH.exists():
+        raise FileNotFoundError(f"missing scenarios file: {SCENARIOS_PATH}")
+    with SCENARIOS_PATH.open(encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                row = json.loads(line)
+                by_id[str(row["id"])] = row
+    return by_id
+
+
+def sample_batch_2(dimension: str = "intent", n: int = 30, seed: int = 43) -> dict[str, Any]:
+    """Select Batch 2: n non-overlapping traces stratified across one product dimension."""
+    pool, sessions, graph = _load_pool()
+    node_by_tid = {n_["trace_id"]: n_ for n_ in graph.get("nodes", [])}
+    existing_samples = _state.read_json(_state.state_path("samples.json"), default=[]) or []
+    used_ids = {s["trace_id"] for s in existing_samples}
+    scenarios = _load_scenarios_by_id()
+
+    by_stratum: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for s in sessions:
+        if s["trace_id"] in used_ids:
+            continue
+        sid = str(s["meta"].get("scenario_id") or "")
+        scen = scenarios.get(sid, {})
+        tup = scen.get("tuple", {})
+        if dimension in tup:
+            val = str(tup[dimension])
+        elif dimension in scen:
+            val = str(scen[dimension])
+        elif dimension in s["meta"]:
+            val = str(s["meta"][dimension])
+        else:
+            val = "unknown"
+        by_stratum[val].append(s)
+
+    if not by_stratum:
+        raise ValueError("no unsampled traces available for Batch 2")
+
+    # Sort strata deterministically: largest pool first, then name, so extra +1 quotas
+    # go to the largest strata when n is not evenly divisible by the number of strata.
+    strata_order = sorted(by_stratum.keys(), key=lambda k: (-len(by_stratum[k]), k))
+    quotas: dict[str, int] = {k: 0 for k in strata_order}
+    remaining_budget = n
+    while remaining_budget > 0:
+        progressed = False
+        for k in strata_order:
+            if remaining_budget == 0:
+                break
+            if quotas[k] < len(by_stratum[k]):
+                quotas[k] += 1
+                remaining_budget -= 1
+                progressed = True
+        if not progressed:
+            break
+
+    rng = random.Random(seed)
+    batch_name = f"batch-2-{dimension}"
+    new_samples: list[dict[str, Any]] = []
+    new_picks: list[dict[str, Any]] = []
+
+    # Sample uniformly within each stratum (sorted by trace_id for determinism),
+    # then interleave across strata so review order mixes all dimension values.
+    chosen_per_stratum: dict[str, list[dict[str, Any]]] = {}
+    for k in sorted(strata_order):
+        candidates = sorted(by_stratum[k], key=lambda s: s["trace_id"])
+        chosen_per_stratum[k] = rng.sample(candidates, quotas[k])
+
+    interleaved: list[tuple[str, dict[str, Any]]] = []
+    max_q = max(quotas.values(), default=0)
+    for idx in range(max_q):
+        for k in sorted(strata_order):
+            if idx < len(chosen_per_stratum[k]):
+                interleaved.append((k, chosen_per_stratum[k][idx]))
+
+    for stratum_val, s in interleaved:
+        tid = s["trace_id"]
+        cid = node_by_tid.get(tid, {}).get("cluster")
+        reason = f"stratified by {dimension}={stratum_val} (seed={seed})"
+        new_samples.append({**s, "batch": batch_name, "reason": reason})
+        new_picks.append(
+            {
+                "trace_id": tid,
+                "scenario_id": s["meta"].get("scenario_id"),
+                "session_id": s["session_id"],
+                "role": s["meta"].get("role"),
+                "cluster": cid,
+                "batch": batch_name,
+                "dimension": dimension,
+                "stratum": stratum_val,
+                "reason": reason,
+            }
+        )
+
+    batch_summary = {
+        "batch": "batch-2",
+        "description": f"{len(new_samples)} non-overlapping traces stratified by product dimension '{dimension}'",
+        "method": f"stratified_{dimension}",
+        "dimension": dimension,
+        "seed": seed,
+        "count": len(new_samples),
+        "strata_counts": {k: quotas[k] for k in sorted(strata_order)},
+        "selected_at": _utcnow(),
+    }
+    return _save_batch(
+        pool_source=pool["source"],
+        pool_count=pool["count"],
+        new_samples=new_samples,
+        new_picks=new_picks,
+        batch_summary=batch_summary,
+        reset=False,
+    )
+
+
 if __name__ == "__main__":
-    manifest = sample_batch_1()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--batch", type=int, choices=[1, 2], default=1)
+    parser.add_argument("--dimension", default="intent")
+    parser.add_argument("--n", type=int, default=30)
+    parser.add_argument("--seed", type=int, default=None)
+    args = parser.parse_args()
+
+    if args.batch == 1:
+        manifest = sample_batch_1(seed=42 if args.seed is None else args.seed)
+    else:
+        manifest = sample_batch_2(
+            dimension=args.dimension,
+            n=args.n,
+            seed=43 if args.seed is None else args.seed,
+        )
     print("Total sampled:", manifest["total_distinct_traces"])
     for b in manifest["batches"]:
         print(" ", b)

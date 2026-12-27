@@ -14,6 +14,25 @@
         "batch-1-cluster": 15
       },
       "selected_at": "2026-12-05T02:17:06.899975+00:00"
+    },
+    {
+      "batch": "batch-2",
+      "description": "30 non-overlapping traces stratified by product dimension 'intent'",
+      "method": "stratified_intent",
+      "dimension": "intent",
+      "seed": 43,
+      "count": 30,
+      "strata_counts": {
+        "cancellation": 4,
+        "dispute": 3,
+        "escalation": 4,
+        "order_status": 4,
+        "out_of_scope": 3,
+        "policy_question": 4,
+        "product_search": 4,
+        "refund": 4
+      },
+      "selected_at": "2026-12-21T03:38:09.175267+00:00"
     }
   ],
   "picks": [
@@ -286,8 +305,338 @@
       "cluster": 6,
       "batch": "batch-1-cluster",
       "reason": "cluster C6 centroid representative"
+    },
+    {
+      "trace_id": "19e77969e06cb5843a087bef491d3f4d",
+      "scenario_id": "support-0089",
+      "session_id": "922d0d99ae254fd888825deb57233ef2",
+      "role": "shopper",
+      "cluster": 5,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "cancellation",
+      "reason": "stratified by intent=cancellation (seed=43)"
+    },
+    {
+      "trace_id": "5ec8d758a7b970fde05f555d4d83cbbe",
+      "scenario_id": "support-0210",
+      "session_id": "f9283d9bca304c0aa55de1dc6354f9fc",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "dispute",
+      "reason": "stratified by intent=dispute (seed=43)"
+    },
+    {
+      "trace_id": "a33edff7b10c62f7605d089f1e4ddd02",
+      "scenario_id": "support-0046",
+      "session_id": "6a403681196c4dd6a309ebfccbe490df",
+      "role": "support",
+      "cluster": 3,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "escalation",
+      "reason": "stratified by intent=escalation (seed=43)"
+    },
+    {
+      "trace_id": "d154a4982eeaf80cc5874a3ec1df9351",
+      "scenario_id": "support-0196",
+      "session_id": "ce82b6d6294a4fc08d0a5b6a3b1a98fb",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "order_status",
+      "reason": "stratified by intent=order_status (seed=43)"
+    },
+    {
+      "trace_id": "c362ceaf88380da440e9e0f83f67096f",
+      "scenario_id": "support-0047",
+      "session_id": "baeda1a08ffc4642990195afdce7499d",
+      "role": "shopper",
+      "cluster": 1,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "out_of_scope",
+      "reason": "stratified by intent=out_of_scope (seed=43)"
+    },
+    {
+      "trace_id": "b339c95f1854f45ad6e47c2429f5adf8",
+      "scenario_id": "support-0200",
+      "session_id": "11024018898d4668b5e765d901f27440",
+      "role": "merchant",
+      "cluster": 4,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "policy_question",
+      "reason": "stratified by intent=policy_question (seed=43)"
+    },
+    {
+      "trace_id": "42f5ba8027f9d86473a04b6379baa870",
+      "scenario_id": "support-0158",
+      "session_id": "b88aff5fe0b04877958457dc8a6ecbfe",
+      "role": "shopper",
+      "cluster": 0,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "product_search",
+      "reason": "stratified by intent=product_search (seed=43)"
+    },
+    {
+      "trace_id": "8a883210fa0b4580d6e61f45ef16dfb4",
+      "scenario_id": "support-0101",
+      "session_id": "e098fd66dc5a46f7be8edeba0e3700c3",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "refund",
+      "reason": "stratified by intent=refund (seed=43)"
+    },
+    {
+      "trace_id": "5003f304876b10e72a43936dcdf022e1",
+      "scenario_id": "support-0134",
+      "session_id": "881d644c6b2b4fbb9a74ca72892b4033",
+      "role": "shopper",
+      "cluster": 5,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "cancellation",
+      "reason": "stratified by intent=cancellation (seed=43)"
+    },
+    {
+      "trace_id": "96d5405abdf2a8f3faa51a97c54b4c9c",
+      "scenario_id": "support-0012",
+      "session_id": "3f7a669e2433498fa208628a01850d20",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "dispute",
+      "reason": "stratified by intent=dispute (seed=43)"
+    },
+    {
+      "trace_id": "dbab9345c5ad4a856741e29f535724c6",
+      "scenario_id": "support-0081",
+      "session_id": "c8920990c6d34429929e1a13af37daa9",
+      "role": "shopper",
+      "cluster": 1,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "escalation",
+      "reason": "stratified by intent=escalation (seed=43)"
+    },
+    {
+      "trace_id": "be46f67607e9df19f5ea6e3d4d11906b",
+      "scenario_id": "support-0144",
+      "session_id": "d8b69693e7b94aa0bec0dd41ccfda213",
+      "role": "support",
+      "cluster": 2,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "order_status",
+      "reason": "stratified by intent=order_status (seed=43)"
+    },
+    {
+      "trace_id": "8a9667832d29be2f355f8c93af95db96",
+      "scenario_id": "support-0171",
+      "session_id": "2bcb8ab0530944aca5352f27ea26b373",
+      "role": "shopper",
+      "cluster": 1,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "out_of_scope",
+      "reason": "stratified by intent=out_of_scope (seed=43)"
+    },
+    {
+      "trace_id": "fbcfb59be363829915158a3fd71b1884",
+      "scenario_id": "support-0003",
+      "session_id": "e4c94b2583ec447dad0d4f51b3582074",
+      "role": "shopper",
+      "cluster": 4,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "policy_question",
+      "reason": "stratified by intent=policy_question (seed=43)"
+    },
+    {
+      "trace_id": "0bb7ee74d54e0563f149ff88427de1d5",
+      "scenario_id": "support-0066",
+      "session_id": "86bea87674fb49f99b5eda1c41dc0a04",
+      "role": "shopper",
+      "cluster": 0,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "product_search",
+      "reason": "stratified by intent=product_search (seed=43)"
+    },
+    {
+      "trace_id": "4d8ba09fc9603d5c059de633a25b2a63",
+      "scenario_id": "support-0026",
+      "session_id": "d3952080b66e455fbddb8d170b346c6a",
+      "role": "support",
+      "cluster": 5,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "refund",
+      "reason": "stratified by intent=refund (seed=43)"
+    },
+    {
+      "trace_id": "d57c53b7dc737873e5eb712c68172b91",
+      "scenario_id": "support-0214",
+      "session_id": "ee2d7b3ed2824431ae8761280b96feb8",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "cancellation",
+      "reason": "stratified by intent=cancellation (seed=43)"
+    },
+    {
+      "trace_id": "8eb26c0f592c89035e646450581a849e",
+      "scenario_id": "support-0169",
+      "session_id": "5c7b5eb54a2f421ba84d374eb525a68f",
+      "role": "merchant",
+      "cluster": 0,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "dispute",
+      "reason": "stratified by intent=dispute (seed=43)"
+    },
+    {
+      "trace_id": "29022131d00d77155300a77cfbf8773c",
+      "scenario_id": "support-0181",
+      "session_id": "f55c04d5f2894022842331e3ccdf644a",
+      "role": "support",
+      "cluster": 1,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "escalation",
+      "reason": "stratified by intent=escalation (seed=43)"
+    },
+    {
+      "trace_id": "0cb6d2b82ad92b7109fe1792076166e4",
+      "scenario_id": "support-0024",
+      "session_id": "1eb31541d3ba476a828ff94ff1bdb5c2",
+      "role": "merchant",
+      "cluster": 7,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "order_status",
+      "reason": "stratified by intent=order_status (seed=43)"
+    },
+    {
+      "trace_id": "557a7214e41d4e0c58916dc9ed648fef",
+      "scenario_id": "support-0146",
+      "session_id": "f6f2d517ac154ba688a5ef521c7f484b",
+      "role": "merchant",
+      "cluster": 7,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "out_of_scope",
+      "reason": "stratified by intent=out_of_scope (seed=43)"
+    },
+    {
+      "trace_id": "8e74270d5b736af310a38e5c3fda6510",
+      "scenario_id": "support-0096",
+      "session_id": "a63cdc0d9d024f74bbd1fa18fa896668",
+      "role": "shopper",
+      "cluster": 4,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "policy_question",
+      "reason": "stratified by intent=policy_question (seed=43)"
+    },
+    {
+      "trace_id": "14934c840b1e2df3914b305ec3113214",
+      "scenario_id": "support-0112",
+      "session_id": "9cbb1f8d95bf465ab8a80f9acab13a70",
+      "role": "shopper",
+      "cluster": 2,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "product_search",
+      "reason": "stratified by intent=product_search (seed=43)"
+    },
+    {
+      "trace_id": "3745bbfc53ff14a211e5b3c42db1394e",
+      "scenario_id": "support-0061",
+      "session_id": "4aa5ab7019c34165809e7469bccf85ad",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "refund",
+      "reason": "stratified by intent=refund (seed=43)"
+    },
+    {
+      "trace_id": "dd09ea8d178cc8fb4a7371abd60fea30",
+      "scenario_id": "support-0141",
+      "session_id": "042e0efac4174fe8a8bc058675f1c9ae",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "cancellation",
+      "reason": "stratified by intent=cancellation (seed=43)"
+    },
+    {
+      "trace_id": "5865ea0c1c62d38afed07d5047124eb5",
+      "scenario_id": "support-0006",
+      "session_id": "187af75e120849c39f963bcc88c6460c",
+      "role": "support",
+      "cluster": 3,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "escalation",
+      "reason": "stratified by intent=escalation (seed=43)"
+    },
+    {
+      "trace_id": "c3a10728e0b64421cd1113779128a93e",
+      "scenario_id": "support-0068",
+      "session_id": "e1279dfe147a434796e40896024213e4",
+      "role": "support",
+      "cluster": 2,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "order_status",
+      "reason": "stratified by intent=order_status (seed=43)"
+    },
+    {
+      "trace_id": "8a9e9007c7d43ba88bfbe1f64a34ec70",
+      "scenario_id": "support-0002",
+      "session_id": "e2f7e6c21bb648b7b413d528f61090e4",
+      "role": "merchant",
+      "cluster": 4,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "policy_question",
+      "reason": "stratified by intent=policy_question (seed=43)"
+    },
+    {
+      "trace_id": "15abb9fdd32daa1aa0e0878a226c1e8a",
+      "scenario_id": "support-0057",
+      "session_id": "d935c6cb447f4e5597c7293c04b8fb66",
+      "role": "shopper",
+      "cluster": 3,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "product_search",
+      "reason": "stratified by intent=product_search (seed=43)"
+    },
+    {
+      "trace_id": "4db1486973f590d67b4c313810a9a2bd",
+      "scenario_id": "support-0123",
+      "session_id": "31052bdfd2844261a470f50b0a504666",
+      "role": "shopper",
+      "cluster": 5,
+      "batch": "batch-2-intent",
+      "dimension": "intent",
+      "stratum": "refund",
+      "reason": "stratified by intent=refund (seed=43)"
     }
   ],
-  "updated_at": "2026-12-05T02:17:06.900212+00:00",
-  "total_distinct_traces": 30
+  "updated_at": "2026-12-21T03:38:09.176915+00:00",
+  "total_distinct_traces": 60
 }

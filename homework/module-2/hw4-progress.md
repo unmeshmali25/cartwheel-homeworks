@@ -18,7 +18,7 @@
 
 ### Part B — Open-Code ≥ 100 Distinct Traces (4 Non-Overlapping Batches)
 - [x] **Batch 1 (30):** 15 uniformly sampled + 15 cluster representatives (`30/30` — 3 failure notes, 27 `no_failure`).
-- [ ] **Batch 2 (30):** Stratified across `intent` (`0/30` — 4 each for `cancellation`, `escalation`, `order_status`, `policy_question`, `product_search`, `refund`; 3 each for `dispute`, `out_of_scope`).
+- [x] **Batch 2 (30):** Stratified across `intent` (`30/30` — 12 notes, 18 `no_failure`; 4 each for `cancellation`, `escalation`, `order_status`, `policy_question`, `product_search`, `refund`; 3 each for `dispute`, `out_of_scope`).
 - [ ] **Batch 3 (25):** Retrieved via depth searches for candidate modes & close negatives (`0/25`).
 - [ ] **Batch 4 (15):** Uniformly sampled *after* drafting the taxonomy to test stability (`0/15`).
 - [ ] `analysis/state/sample_manifest.json` & `analysis/state/annotations.json` committed.

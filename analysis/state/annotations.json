@@ -340,5 +340,15 @@
     "note": "no failure observed",
     "source": "human",
     "ts": "2026-12-27T15:29:26.480Z"
+  },
+  {
+    "id": "a1798385572274153",
+    "trace_id": "c362ceaf88380da440e9e0f83f67096f",
+    "quote": "I can’t assist with updating payment methods or any personal account changes directly. However, I recommend you check the site's help section for guidance on how to update your payment information securely. If you prefer, I can also escalate your request to a human support agent who can help you further. Let me know what you’d like to do!",
+    "idx": 1,
+    "kind": "failure_note",
+    "note": "This is a good response - refusal of something that the agent is restricted from doing. However, a quality of life improvement for this agent would be to actually link the site's help section to update payment information securely.",
+    "source": "human",
+    "ts": "2026-12-27T15:32:52.274Z"
   }
 ]

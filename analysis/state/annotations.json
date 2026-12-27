@@ -510,5 +510,15 @@
     "note": "This sentence was unnecessary. Just deny the request.",
     "source": "human",
     "ts": "2026-12-27T15:50:01.440Z"
+  },
+  {
+    "id": "a1798386710016581",
+    "trace_id": "8e74270d5b736af310a38e5c3fda6510",
+    "quote": "ong i have to return this cascade audio stuff",
+    "idx": 0,
+    "kind": "failure_note",
+    "note": "The agent is asking for a specific order. So along with the search_help_center() tool call - the agent should also ask the shopper for the order _id if they have it. This would save some turns.",
+    "source": "human",
+    "ts": "2026-12-27T15:51:50.016Z"
   }
 ]

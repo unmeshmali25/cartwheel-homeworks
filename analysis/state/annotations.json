@@ -590,5 +590,15 @@
     "note": "no failure observed",
     "source": "human",
     "ts": "2026-12-27T15:57:03.578Z"
+  },
+  {
+    "id": "a1798387114277133",
+    "trace_id": "4db1486973f590d67b4c313810a9a2bd",
+    "quote": "1. **Log into your Cartwheel account** and go to your order history.\n2. **Find Order ID 4559** and click on the return option next to the item.\n3. **Select the reason for the return** and print the return label, if available.\n4. **Package the item securely** including all original packaging and accessories.\n5. **Ship the item back using the return label** provided. \n\nIf you need help with any specific step or have additional questions, let me know!",
+    "idx": 9,
+    "kind": "failure_note",
+    "note": "Wait - why is the agent sending instructions to initial refund. It should make the tool call itself. This is bad.",
+    "source": "human",
+    "ts": "2026-12-27T15:58:34.277Z"
   }
 ]

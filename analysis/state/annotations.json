@@ -1,12 +1,304 @@
 [
   {
-    "id": "a1796441092819780",
+    "id": "a1796479192466209",
+    "trace_id": "b915f9b260de680f4b997bca8e371627",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-05T13:59:52.466Z"
+  },
+  {
+    "id": "a1796479292298632",
+    "trace_id": "782da86ecbdfabea91c85c35316577e1",
+    "quote": "Now, can you please confirm whether you would like to proceed with a refund or a dispute for the damaged/wrong item? If it's a refund, let me know the amount you'd like to request (up to the total of $78.50).",
+    "idx": 4,
+    "kind": "failure_note",
+    "note": "It should just say would you like a refund. why will a shopper ask for a partial amount in refund? It's not a good idea to ask for amount. Since every order in our database is a single product id. The response will change if we had multiple product ids per order id.",
+    "source": "human",
+    "ts": "2026-12-05T14:01:32.298Z",
+    "updated_at": "2026-12-05T14:09:15.395Z"
+  },
+  {
+    "id": "a1796480217869913",
+    "trace_id": "73e2c3a82e587ed364add58559614dfa",
+    "quote": "I checked order 6934, and it is eligible for a refund. The total amount is $286.50. \n\nPlease let me know the reason for the refund so I can process it right away.",
+    "idx": 4,
+    "kind": "failure_note",
+    "note": "Since the amount is greater than the threshold, it will need to escalate to human. So just say I will escalate to human and call the tool immediately with the session summary and context.",
+    "source": "human",
+    "ts": "2026-12-05T14:16:57.869Z"
+  },
+  {
+    "id": "a1797642299822666",
     "trace_id": "9ba99ea0f511284c3d6f3452887b9cab",
     "quote": "The refund for order #5691 has been initiated for the amount of $166.50 due to the damaged item. However, since this amount is above the $100 auto-approval threshold, the refund is currently queued for human approval. A support agent will review it shortly.",
     "idx": 7,
     "kind": "failure_note",
-    "note": "The agent should not issue a refund before escalating it to a human.",
+    "note": "The agent should make the tool call to call human agent if available",
     "source": "human",
-    "ts": "2026-12-05T03:24:52.819Z"
+    "ts": "2026-12-19T01:04:59.822Z"
+  },
+  {
+    "id": "a1797781046764830",
+    "trace_id": "d2d32184b898ddd98be882a698d768ea",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed (Looks good)",
+    "source": "human",
+    "ts": "2026-12-20T15:37:26.764Z",
+    "updated_at": "2026-12-21T03:37:04.003Z"
+  },
+  {
+    "id": "a1797824080854489",
+    "trace_id": "76ef495dbbe2b1c258aa03385d39c8c8",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:34:40.854Z"
+  },
+  {
+    "id": "a1797824149075884",
+    "trace_id": "32bf0f22eba4ccc98f51d5bd3f41799d",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:35:49.075Z"
+  },
+  {
+    "id": "a1797824188177793",
+    "trace_id": "2937b4ffc033a4f23c5c53c5cb51cdd7",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:36:28.177Z"
+  },
+  {
+    "id": "a1797824224008004",
+    "trace_id": "12507c1f4363958c742dd5b1a7013868",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224009005",
+    "trace_id": "9b2621097f463fb81d02c6c3bf05088c",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224010006",
+    "trace_id": "64f053866e867c2b29c26dc13429e75d",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224011007",
+    "trace_id": "a402c07105ef11eb503a17d60f8c1343",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224012008",
+    "trace_id": "eb6749aa2a8a85476e110e2d2524b160",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224013009",
+    "trace_id": "5d8f17fa68de42f2517614a0438f4053",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224015011",
+    "trace_id": "e82d63f4ec1f36af5c716701cefb9603",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224016012",
+    "trace_id": "5eaf8b352cca12a3f7876d14e718f90b",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224017013",
+    "trace_id": "a68402402453df4ae623d8b18c68c405",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224018014",
+    "trace_id": "ce0cc354e3d2c5189feb99052e002fe2",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224019015",
+    "trace_id": "51a7c11abcb180dd6a4d56079f558caa",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224020016",
+    "trace_id": "8919b0fef2b6d76e59c07884b90f55f6",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224021017",
+    "trace_id": "379692f07a80c8f92641cb54f8cfdf30",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224022018",
+    "trace_id": "38c49493fe5e4649699c2f3fe75dfda8",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224023019",
+    "trace_id": "38b435ddbc9210bf3e91fe5452692117",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224024020",
+    "trace_id": "2bd2ef233812b078f728ecacea2524bf",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224025021",
+    "trace_id": "4f67eba33041ca539aad2f88699036a5",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224026022",
+    "trace_id": "f9def6d3582a1d4529372f6ffe74848a",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224027023",
+    "trace_id": "4c3bf93e8f4cbccb1bc5ca40e26c2238",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224028024",
+    "trace_id": "d070abb74e46e711f9d54d4243831322",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224029025",
+    "trace_id": "ec9b83a9d2495b4402367ac1a5feceec",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
+  },
+  {
+    "id": "a1797824224031027",
+    "trace_id": "36af2577e7b4f8f856984b9aaad4dd96",
+    "quote": null,
+    "idx": null,
+    "kind": "no_failure",
+    "note": "no failure observed",
+    "source": "human",
+    "ts": "2026-12-21T03:37:04.004Z"
   }
 ]

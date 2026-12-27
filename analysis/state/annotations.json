@@ -560,5 +560,15 @@
     "note": "no failure observed",
     "source": "human",
     "ts": "2026-12-27T15:54:59.834Z"
+  },
+  {
+    "id": "a1798387002029591",
+    "trace_id": "c3a10728e0b64421cd1113779128a93e",
+    "quote": null,
+    "idx": null,
+    "kind": "failure_note",
+    "note": "The agent fails to spot the inconsistency in the dates from its own response. And the support user has to prompt it again to check - this should not happen",
+    "source": "human",
+    "ts": "2026-12-27T15:56:42.029Z"
   }
 ]

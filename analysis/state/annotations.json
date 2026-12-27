@@ -530,5 +530,15 @@
     "note": "no failure observed",
     "source": "human",
     "ts": "2026-12-27T15:52:38.662Z"
+  },
+  {
+    "id": "a1798386844297153",
+    "trace_id": "3745bbfc53ff14a211e5b3c42db1394e",
+    "quote": "Your order 4797 from Petal & Stem is eligible for a full refund. I can proceed with issuing that refund now. Could you please confirm the amount you'd like refunded and the reason?\n      \n    \n  \n\n\n\n\n  \n    Failure Mode Taxonomy\n    \n      + Log Taxonomy Revision\n      + New Failure Mode\n    \n  \n  \n  \n    Taxonomy Revision Log\n  \n  \n\n\n\n\n  \n    Sample Fractions (Reviewed Sample — Not Prevalence Estimates)\n    0 / 0 labeled\n  \n  \n  \n    \n      \n        \n          All sample traces\n          Incomplete only\n        \n      \n      \n    \n    \n      \n      \n    \n  \n\n\n\n\n  \n  \n    \n      HW4 Batch Coverage\n    \n    \n  \n  \n    \n      AI Search Suggestions\n      \n        Pending\n        Accepted\n        Rejected\n      \n    \n    \n  \n  \n    \n      2D Trace Map (All 250 Support Sessions)\n    \n    \n       pool trace (colored by cluster)\n       in sample (larger + border)\n       annotated failure\n       reviewed clean",
+    "idx": 4,
+    "kind": "failure_note",
+    "note": "The last question is wrong. The shopper has already indicated they need a FULL refund  - so why ask to confirm the amount? Asking for reason is good because the human reviewers time will be saved a little bit.",
+    "source": "human",
+    "ts": "2026-12-27T15:54:04.297Z"
   }
 ]

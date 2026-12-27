@@ -350,5 +350,15 @@
     "note": "This is a good response - refusal of something that the agent is restricted from doing. However, a quality of life improvement for this agent would be to actually link the site's help section to update payment information securely.",
     "source": "human",
     "ts": "2026-12-27T15:32:52.274Z"
+  },
+  {
+    "id": "a1798385851132552",
+    "trace_id": "b339c95f1854f45ad6e47c2429f5adf8",
+    "quote": "I found the information regarding merchant payouts.",
+    "idx": 4,
+    "kind": "failure_note",
+    "note": "Don't need to mention this - unnecessary tokens spent",
+    "source": "human",
+    "ts": "2026-12-27T15:37:31.132Z"
   }
 ]

@@ -470,5 +470,15 @@
     "note": "Let's not waste time and add friction for the shopper to cancel an item. Since it hasn't been shipped - cancel it without asking for a reason.",
     "source": "human",
     "ts": "2026-12-27T15:46:08.872Z"
+  },
+  {
+    "id": "a17983865128502",
+    "trace_id": "8eb26c0f592c89035e646450581a849e",
+    "quote": "I've submitted a ticket for you regarding the inspection of order 2533. A human support agent will follow up within 24 hours to assist you further. If you need anything else in the meantime, feel free to ask!",
+    "idx": 7,
+    "kind": "failure_note",
+    "note": "Shouldn't the agent respond back saying that they don't have permission to request inspection for an order and then escalate to a human? Or in the final reply just say that since they don't have permission to access other merchant orders, a human escalation was necessary",
+    "source": "human",
+    "ts": "2026-12-27T15:48:32.850Z"
   }
 ]
